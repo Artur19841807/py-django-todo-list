@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}TODO list{% endblock %}
+
+{% block content %}
+  <div class="header-row">
+    <h1>TODO list</h1>
+    <a class="btn" href="{% url 'todo:task-create' %}">Add task</a>
+  </div>
+
+  {% for task in tasks %}
+    <div class="card {% if task.is_done %}done{% endif %}">
+      <div>
+        <div class="task-content">{{ task.content }}</div>
+        <div class="meta">
+          Created: {{ task.datetime|date:"Y-m-d H:i" }}
+          {% if task.deadline %}
+            | Deadline: {{ task.deadline|date:"Y-m-d H:i" }}
+          {% endif %}
+          | Status: {% if task.is_done %}Done{% else %}Not done{% endif %}
+        </div>
+        <div class="tags">
+          {% for tag in task.tags.all %}
+            <span class="tag-badge">{{ tag.name }}</span>
+          {% empty %}
+            <span class="meta">No tags</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="actions">
+        <form method="post" action="{% url 'todo:task-toggle' task.pk %}">
+          {% csrf_token %}
+          {% if task.is_done %}
+            <button type="submit" class="btn btn-secondary">Undo</button>
+          {% else %}
+            <button type="submit" class="btn btn-success">Complete</button>
+          {% endif %}
+        </form>
+        <a class="btn btn-secondary" href="{% url 'todo:task-update' task.pk %}">Update</a>
+        <a class="btn btn-danger" href="{% url 'todo:task-delete' task.pk %}">Delete</a>
+      </div>
+    </div>
+  {% empty %}
+    <p>No tasks yet.</p>
+  {% endfor %}
+{% endblock %}

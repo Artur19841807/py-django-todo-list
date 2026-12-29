@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Update task{% else %}Create task{% endif %}{% endblock %}
+
+{% block content %}
+  <div class="header-row">
+    <h1>{% if object %}Update task{% else %}Create task{% endif %}</h1>
+    <a class="btn btn-secondary" href="{% url 'todo:task-list' %}">Back</a>
+  </div>
+
+  <div class="form-card">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn">Save</button>
+    </form>
+  </div>
+{% endblock %}
