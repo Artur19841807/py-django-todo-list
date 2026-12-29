@@ -3,8 +3,8 @@ from django.urls import reverse_lazy
 from django.views.decorators.http import require_POST
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
-from .forms import TagForm, TaskForm
-from .models import Tag, Task
+from todo.forms import TagForm, TaskForm
+from todo.models import Tag, Task
 
 
 class TaskListView(ListView):

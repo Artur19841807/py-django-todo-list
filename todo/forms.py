@@ -1,5 +1,5 @@
 from django import forms
-from .models import Tag, Task
+from todo.models import Tag, Task
 
 
 class TagForm(forms.ModelForm):
@@ -20,7 +20,6 @@ class TaskForm(forms.ModelForm):
             "tags": forms.CheckboxSelectMultiple(),
         }
 
-    def \
-            __init__(self, *args, **kwargs):
+    def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["deadline"].input_formats = ["%Y-%m-%dT%H:%M"]
