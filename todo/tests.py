@@ -1,7 +1,7 @@
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import Tag, Task
+from todo.models import Tag, Task
 
 
 class TodoAppTests(TestCase):
